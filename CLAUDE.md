@@ -45,11 +45,45 @@ Proposed breakdown:
 
 **Android:** a native Kotlin `AutofillService` connected through a platform channel. Chrome 135+ supports third-party autofill natively through the "Autofill using another service" setting.
 
-## Structured fields (Open: choose the scheme before writing UI code)
-The KDBX format has no field order, types or sections. Options:
-1. **KPEntryTemplates convention:** template entries in a "Templates" group and `_etm_` attributes on each entry. Possibly understood by Keepass2Android and KeePassDX. Verify this with a test entry.
-2. **Our own scheme** in KDBX 4 per-entry CustomData (hidden metadata).
-- Store dates in ISO format (YYYY-MM-DD).
+## Additional attributes — Compatibility contract (Decided: top priority)
+The .kdbx file must remain fully compatible with KeePassXC. Secluse Vault changes how
+additional attributes are *presented*, never how they are *stored*. Every attribute stays
+an ordinary KDBX string field.
+
+Rules:
+1. Attribute names are stored exactly as typed. No prefixes, encoding or dotted names.
+2. Values stay plain text. Dates are stored as ISO text (YYYY-MM-DD).
+3. "Protected" fields use the standard KDBX protect flag (KeePassXC's Protect checkbox).
+4. Field order, sections and types live only on template entries, in hidden per-entry
+   CustomData. Real entries carry nothing extra except the template-name tag.
+5. Reserved attributes and custom data used by KeePassXC and other clients (e.g. `otp`,
+   `KP2A_URL…`, passkey data, browser-integration settings) are read and preserved but
+   never renamed, reformatted or removed. Compile the exact list from KeePassXC's source.
+6. Nothing is dropped. Attributes not in the entry's template appear under "Other fields".
+7. Editing an entry adds a history version in the standard KDBX way.
+8. Never create attribute names on one entry that differ only in case. Warn instead.
+
+Enforcement:
+- Automated round-trip tests with `keepassxc-cli` (runs on Linux, so cloud threads can
+  use it): create or edit an entry, read it back with `keepassxc-cli show -a`, and verify
+  that every attribute, value, protect flag and tag matches. Failing features don't merge.
+- Manual spot check in KeePassXC after each phase.
+
+## Templates (Decided: plain-entry templates)
+- Templates are ordinary, mostly empty entries in a Templates group and are cloned to
+  create new entries. This is KeePass 2's native approach and every client understands it.
+- Mark the group with the standard KDBX `EntryTemplatesGroup` setting in the database header.
+- Proposed additions:
+  - Each cloned entry gets a tag with its template name (e.g. `Login`). Tags are standard
+    and visible in KeePassXC, and they power grid views and template lookup.
+  - Field type, order and section metadata is stored only on the template entries
+    (rule 4 above).
+  - Turn off search and browser integration in the Templates group's settings, so
+    templates never appear in searches or autofill suggestions.
+- This replaces the earlier open choice between KPEntryTemplates and our own CustomData
+  scheme.
+
+## Template catalog and migration (Proposed)
 - Map common categories (Login, Credit Card, Identity, Wi-Fi…) to templates.
 - Provide a migration tool that maps imported entries to templates and removes duplicate fields. It only ever runs against a copy of the vault.
 
