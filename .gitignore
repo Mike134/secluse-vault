@@ -27,3 +27,9 @@ doc/api/
 
 .flutter-plugins
 .flutter-plugins-dependencies
+
+# Never commit vaults or key files
+*.kdbx
+*.key
+*.keyx
+!test/fixtures/*.kdbx
