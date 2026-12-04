@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  DUMMY DATA ONLY. Every secret, key and URL below is made up.
+  A vault that uses the reserved attributes and custom data KeePassXC writes,
+  as listed in docs/keepassxc-reserved-keys.md. Imported with
+  `keepassxc-cli import`, so the resulting .kdbx is written by KeePassXC itself.
+-->
+<KeePassFile>
+	<Meta>
+		<Generator>KeePassXC</Generator>
+		<DatabaseName>Dummy compatibility vault</DatabaseName>
+		<MemoryProtection>
+			<ProtectTitle>False</ProtectTitle>
+			<ProtectUserName>False</ProtectUserName>
+			<ProtectPassword>True</ProtectPassword>
+			<ProtectURL>False</ProtectURL>
+			<ProtectNotes>False</ProtectNotes>
+		</MemoryProtection>
+		<RecycleBinEnabled>False</RecycleBinEnabled>
+		<EntryTemplatesGroup>VGVtcGxhdGVzR3JvdXAwMQ==</EntryTemplatesGroup>
+		<CustomData>
+			<Item><Key>KPXC_DECRYPTION_TIME_PREFERENCE</Key><Value>1000</Value></Item>
+			<Item><Key>KPXC_BROWSER_dummy-client</Key><Value>ZHVtbXktYnJvd3Nlci1wdWJsaWMta2V5LTAwMDAwMDA=</Value></Item>
+			<Item><Key>_CREATED_dummy-client</Key><Value>2026-12-01T10:00:00Z</Value></Item>
+			<Item><Key>KPXC_autosaveDelayMin</Key><Value>5</Value></Item>
+			<Item><Key>KPXC_SavedSearch</Key><Value>{"Dummy search": "tag:Login"}</Value></Item>
+		</CustomData>
+	</Meta>
+	<Root>
+		<Group>
+			<UUID>Um9vdEdyb3VwMDAwMDAwMQ==</UUID>
+			<Name>Dummy Vault</Name>
+			<Group>
+				<UUID>VGVtcGxhdGVzR3JvdXAwMQ==</UUID>
+				<Name>Templates</Name>
+				<EnableAutoType>false</EnableAutoType>
+				<EnableSearching>false</EnableSearching>
+				<CustomData>
+					<Item><Key>BrowserHideEntry</Key><Value>true</Value></Item>
+				</CustomData>
+				<Entry>
+					<UUID>VGVtcGxhdGVMb2dpbjAwMQ==</UUID>
+					<String><Key>Title</Key><Value>Login</Value></String>
+					<String><Key>UserName</Key><Value></Value></String>
+					<String><Key>Password</Key><Value ProtectInMemory="True"></Value></String>
+					<String><Key>URL</Key><Value></Value></String>
+					<String><Key>Notes</Key><Value></Value></String>
+					<String><Key>PIN</Key><Value ProtectInMemory="True"></Value></String>
+					<String><Key>Expiry Date</Key><Value></Value></String>
+					<CustomData>
+						<Item><Key>SecluseTemplate</Key><Value>{"v":1,"fields":[{"name":"PIN","type":"secret"},{"name":"Expiry Date","type":"date"}]}</Value></Item>
+					</CustomData>
+				</Entry>
+			</Group>
+			<Group>
+				<UUID>V2ViR3JvdXAwMDAwMDAwMQ==</UUID>
+				<Name>Web</Name>
+				<CustomData>
+					<Item><Key>BrowserOmitWww</Key><Value>true</Value></Item>
+				</CustomData>
+				<Entry>
+					<UUID>RXhhbXBsZUxvZ2luMDAwMQ==</UUID>
+					<Tags>Login;Dummy</Tags>
+					<String><Key>Title</Key><Value>Example Login</Value></String>
+					<String><Key>UserName</Key><Value>dummy.user</Value></String>
+					<String><Key>Password</Key><Value ProtectInMemory="True">not-a-real-password-1</Value></String>
+					<String><Key>URL</Key><Value>https://login.example.com</Value></String>
+					<String><Key>Notes</Key><Value>Line one
+Line two</Value></String>
+					<String><Key>otp</Key><Value ProtectInMemory="True">otpauth://totp/Dummy:dummy.user?secret=JBSWY3DPEHPK3PXP&amp;period=30&amp;digits=6&amp;issuer=Dummy</Value></String>
+					<String><Key>KP2A_URL</Key><Value>https://alt.example.com</Value></String>
+					<String><Key>KP2A_URL_1</Key><Value>androidapp://com.example.dummy</Value></String>
+					<String><Key>_EXEC_CMD</Key><Value>0</Value></String>
+					<String><Key>PIN</Key><Value ProtectInMemory="True">0000</Value></String>
+					<String><Key>Expiry Date</Key><Value>2027-03-31</Value></String>
+					<String><Key>Café ☕ field</Key><Value>naïve – ✓</Value></String>
+					<CustomData>
+						<Item><Key>KeePassXC-Browser Settings</Key><Value>{"Allow":["login.example.com"],"Deny":[],"Realm":""}</Value></Item>
+						<Item><Key>BrowserSkipAutoSubmit</Key><Value>true</Value></Item>
+					</CustomData>
+					<History>
+						<Entry>
+							<UUID>RXhhbXBsZUxvZ2luMDAwMQ==</UUID>
+							<String><Key>Title</Key><Value>Example Login</Value></String>
+							<String><Key>UserName</Key><Value>dummy.user</Value></String>
+							<String><Key>Password</Key><Value ProtectInMemory="True">not-a-real-password-0</Value></String>
+							<String><Key>URL</Key><Value>https://login.example.com</Value></String>
+						</Entry>
+					</History>
+				</Entry>
+				<Entry>
+					<UUID>TGVnYWN5VG90cDAwMDAwMQ==</UUID>
+					<String><Key>Title</Key><Value>Legacy TOTP</Value></String>
+					<String><Key>TOTP Seed</Key><Value ProtectInMemory="True">JBSWY3DPEHPK3PXP</Value></String>
+					<String><Key>TOTP Settings</Key><Value>30;6</Value></String>
+				</Entry>
+				<Entry>
+					<UUID>S2VlUGFzczJUb3RwMDAwMQ==</UUID>
+					<String><Key>Title</Key><Value>KeePass 2 TOTP</Value></String>
+					<String><Key>TimeOtp-Secret-Base32</Key><Value ProtectInMemory="True">JBSWY3DPEHPK3PXP</Value></String>
+					<String><Key>TimeOtp-Algorithm</Key><Value>HMAC-SHA-256</Value></String>
+					<String><Key>TimeOtp-Length</Key><Value>8</Value></String>
+					<String><Key>TimeOtp-Period</Key><Value>60</Value></String>
+				</Entry>
+				<Entry>
+					<UUID>UGFzc2tleUVudHJ5MDAwMQ==</UUID>
+					<Tags>Passkey</Tags>
+					<String><Key>Title</Key><Value>Dummy Passkey</Value></String>
+					<String><Key>UserName</Key><Value>dummy.user</Value></String>
+					<String><Key>URL</Key><Value>https://passkey.example.com</Value></String>
+					<String><Key>KPEX_PASSKEY_USERNAME</Key><Value>dummy.user</Value></String>
+					<String><Key>KPEX_PASSKEY_CREDENTIAL_ID</Key><Value ProtectInMemory="True">ZHVtbXktY3JlZGVudGlhbC1pZA</Value></String>
+					<String><Key>KPEX_PASSKEY_PRIVATE_KEY_PEM</Key><Value ProtectInMemory="True">-----BEGIN PRIVATE KEY-----
+RFVNTVktTk9ULUEtUkVBTC1LRVk=
+-----END PRIVATE KEY-----</Value></String>
+					<String><Key>KPEX_PASSKEY_RELYING_PARTY</Key><Value>passkey.example.com</Value></String>
+					<String><Key>KPEX_PASSKEY_USER_HANDLE</Key><Value ProtectInMemory="True">ZHVtbXktdXNlci1oYW5kbGU</Value></String>
+					<String><Key>KPEX_PASSKEY_FLAG_BE</Key><Value>1</Value></String>
+					<String><Key>KPEX_PASSKEY_FLAG_BS</Key><Value>1</Value></String>
+				</Entry>
+				<Entry>
+					<UUID>RmRvU2VjcmV0MDAwMDAwMQ==</UUID>
+					<String><Key>Title</Key><Value>Secret Service item</Value></String>
+					<String><Key>FDO_SECRETS_CONTENT_TYPE</Key><Value>text/plain</Value></String>
+				</Entry>
+			</Group>
+		</Group>
+	</Root>
+</KeePassFile>
