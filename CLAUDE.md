@@ -124,14 +124,13 @@ Unlock with master password and optional key file. Quick unlock with Windows Hel
 - Ask Mike whenever an approval or extra privilege would make the work more productive.
 
 ## App icon (Decided)
-- Chosen 2026-12-05: **draft B, "layers and key"**. It is a sibling of the Secluse parent
-  icon: the same flat white isometric layers (three instead of four) on navy, with a teal
-  key in place of the parent's padlock.
+- Chosen 2026-12-05: **draft B, "layers and key"**, in its **bold-key version (B2)**. It
+  is a sibling of the Secluse parent icon: the same flat white isometric layers (three
+  instead of four) on navy, with a teal key in place of the parent's padlock. The key is
+  thick, has one large tooth and a navy outline so it stays legible at 32 and 16 px.
 - Palette, sampled from the parent icon: navy `#092241`, teal `#4C8E9A`, white `#FFFFFF`.
 - Files: `assets/icon/secluse-vault-icon.svg` (master, 1024 viewBox) plus PNGs at 1024,
-  256, 32 and 16 px.
-- Known issue: at 16 px the key blurs into a smudge. A bolder-key variant (or a simplified
-  small-size version) is offered but not approved; don't change the design without Mike's OK.
+  256, 32 and 16 px. Don't change the design without Mike's OK.
 - Platform icon sets (Windows .ico, Android adaptive icon) are not made yet.
 
 ## UI direction (Decided)
