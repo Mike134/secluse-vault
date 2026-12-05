@@ -124,9 +124,41 @@ Unlock with master password and optional key file. Quick unlock with Windows Hel
 - Ask Mike whenever an approval or extra privilege would make the work more productive.
 
 ## UI direction (Decided)
-- **Don't build UI ahead of Mike's reference design.** He has a specific vision, a blend
-  of aspects of the KeePassXC and Enpass UIs, and will provide a picture to start from.
-  Until then, limit work to the vault engine, tests and non-visual plumbing.
+- **Don't build UI ahead of Mike's direction.** He has a specific vision, a blend of
+  aspects of the KeePassXC and Enpass UIs. His layout concept is below; it sets the
+  direction but is not a go-ahead to build. Until Mike says to start UI work, limit work
+  to the vault engine, tests and non-visual plumbing.
+
+## UI layout concept (Decided: direction)
+Reference image: [`docs/ui/layout-concept.png`](docs/ui/layout-concept.png). It is a
+concept only: all names, numbers, addresses and favicons in it are fictional sample data
+(favicons shown as lettered tiles). The type labels (list, protected, date) are shown for
+explanation and may be hidden in the real UI. Its nine numbered notes:
+
+1. **Menu bar**, as in KeePassXC: Database, Entries, Groups, Tools, View, Help.
+2. **Icon toolbar**, as in KeePassXC (open, save, lock · add, edit, delete · copy user,
+   copy password, open URL, auto-type · database settings, reports, generator, settings)
+   with search on the right.
+3. **Folder tree** with unlimited nesting levels. Folders expand and collapse and show an
+   entry count. Folders are ordered by **drag and drop**, not just sorted. **Folder icons
+   are adjustable** (built-in set or a custom image), e.g. $ for Financial, key for
+   Logins, ID card for Licenses; the default is a plain folder.
+4. **Entries live in the tree** under their parent folder, **one line each** (icon, title,
+   short muted hint such as last four digits or username). Replaces KeePassXC's separate
+   entry table and Enpass's two-line list.
+5. **Drag and drop** for entries and folders: reorder within a folder or move to another
+   folder. A green line shows the drop position.
+6. **Record pane** (Enpass style): icon, title, folder path, tags; edit, favorite and more
+   actions. Not a table. **Single column to start.** If a multi-column layout is added
+   later, it must **reflow to one column** as the window narrows.
+7. **Sections and field order come from the entry's template.** Field types (list,
+   protected, date) drive display and editing. Protected fields are masked with reveal
+   and copy. Values are still stored as ordinary KDBX attributes (compatibility contract).
+8. **Other fields**: attributes not in the template are always shown here, so nothing is
+   hidden or lost.
+9. **Entry icons**: the site's **favicon** when the entry has a URL and one is available
+   (same icon in the record header); otherwise a standard icon for the entry type (card,
+   key, ID).
 
 ## Build notes
 - Cloud environments run on Linux and can't build or test a Windows desktop app, named pipes, registry entries, Windows Hello or browser integration. Do that work in a local Windows environment. Cross-platform Dart work (vault engine, kpasslib wrapper, merge logic, templates) can run anywhere.
